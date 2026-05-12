@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scénáře vývoje portfolia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy:       #09234A;
+  --navy-mid:   #0F3575;
+  --blue:       #1D5FD8;
+  --blue-soft:  #EBF1FD;
+  --green:      #047857;
+  --green-soft: #D1FAE5;
+  --red:        #B91C1C;
+  --red-soft:   #FEE2E2;
+  --amber:      #B45309;
+  --amber-soft: #FEF3C7;
+  --gray-50:    #F8FAFD;
+  --gray-100:   #EFF2F7;
+  --gray-200:   #DDE3ED;
+  --gray-400:   #8E9BB5;
+  --gray-600:   #4A5568;
+  --text:       #111827;
+  --text-2:     #4B5563;
+  --text-3:     #9CA3AF;
+  --border:     #DDE3ED;
+  --surface:    #FFFFFF;
+  --page:       #F2F5FA;
+  --r:          10px;
+  --r-sm:       6px;
+  --shadow:     0 1px 4px rgba(9,35,74,.07);
+}
+
+body {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--page);
+  min-height: 100vh;
+}
+
+/* ── HEADER ────────────────────────────────── */
+.hdr {
+  background: var(--navy);
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 52px;
+  border-bottom: 2px solid var(--blue);
+}
+.hdr-left { display: flex; align-items: center; gap: 16px; }
+.hdr-logo {
+  font-family: 'Sora', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: white;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  opacity: .85;
+}
+.hdr-sep { width: 1px; height: 18px; background: rgba(255,255,255,.15); }
+.hdr-title { font-size: 14px; font-weight: 500; color: rgba(255,255,255,.9); }
+.hdr-chip {
+  font-size: 11px;
+  color: rgba(255,255,255,.6);
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 20px;
+  padding: 3px 10px;
+  font-family: 'Sora', sans-serif;
+}
+
+/* ── LAYOUT ─────────────────────────────────── */
+.layout {
+  display: grid;
+  grid-template-columns: 296px 1fr;
+  min-height: calc(100vh - 52px);
+  align-items: start;
+}
+
+/* ── LEFT PANEL ──────────────────────────────── */
+.left {
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  padding: 20px 18px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  position: sticky;
+  top: 0;
+  max-height: calc(100vh - 52px);
+  overflow-y: auto;
+}
+
+.sec-label {
+  font-family: 'Sora', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--text-3);
+  margin-bottom: 9px;
+}
+
+/* Preset grid */
+.preset-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.pbtn {
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  cursor: pointer;
+  padding: 9px 10px;
+  text-align: left;
+  transition: border-color .15s, background .15s;
+  line-height: 1;
+}
+.pbtn:hover { border-color: var(--blue); background: var(--blue-soft); }
+.pbtn.active { border-color: var(--blue); background: var(--blue-soft); }
+.pbtn-name {
+  font-family: 'Sora', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+  display: block;
+  margin-bottom: 3px;
+}
+.pbtn-mu { font-size: 11px; color: var(--text-3); display: block; }
+.pbtn.active .pbtn-name { color: var(--blue); }
+.pbtn.active .pbtn-mu { color: #3B82F6; }
+
+/* Allocation table */
+.atbl { width: 100%; border-collapse: collapse; }
+.atbl-head { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--text-3); padding-bottom: 6px; text-align: left; }
+.atbl-head:last-child { text-align: right; }
+.atbl tr { border-bottom: 1px solid var(--gray-100); }
+.atbl tr:last-child { border-bottom: none; }
+.atbl td { padding: 5px 0; vertical-align: middle; }
+.f-name { font-size: 12px; font-weight: 500; color: var(--text); line-height: 1.2; }
+.f-badge {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  padding: 1px 5px;
+  border-radius: 3px;
+  margin-top: 2px;
+}
+.b-mm   { background: #DBEAFE; color: #1D4ED8; }
+.b-bond { background: #D1FAE5; color: #065F46; }
+.b-eq   { background: #EDE9FE; color: #5B21B6; }
+.b-re   { background: #FEF3C7; color: #78350F; }
+
+.pct-wrap { display: flex; align-items: center; gap: 4px; justify-content: flex-end; }
+.pct-inp {
+  width: 48px;
+  text-align: right;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 3px 6px;
+  font-size: 13px;
+  font-family: 'Sora', sans-serif;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--gray-50);
+  transition: border-color .1s;
+}
+.pct-inp:focus { outline: none; border-color: var(--blue); background: #fff; }
+.pct-sign { font-size: 11px; color: var(--text-3); }
+
+.sum-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 10px;
+  border-radius: var(--r-sm);
+  font-size: 12px;
+  margin-top: 6px;
+  transition: background .2s;
+}
+.sum-ok  { background: var(--green-soft); color: #065F46; }
+.sum-err { background: var(--red-soft); color: #991B1B; }
+.sum-val { font-family: 'Sora', sans-serif; font-weight: 700; }
+
+/* Params */
+.param-stack { display: flex; flex-direction: column; gap: 10px; }
+.param-label { font-size: 12px; color: var(--text-2); margin-bottom: 4px; }
+.param-row { display: flex; align-items: center; gap: 8px; }
+.param-inp {
+  flex: 1;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  padding: 7px 10px;
+  font-size: 14px;
+  font-family: 'Sora', sans-serif;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--gray-50);
+  min-width: 0;
+}
+.param-inp:focus { outline: none; border-color: var(--blue); background: #fff; }
+.param-unit { font-size: 11px; color: var(--text-3); white-space: nowrap; }
+
+/* Horizon */
+.hz-display { display: flex; align-items: baseline; gap: 5px; margin-bottom: 10px; }
+.hz-num {
+  font-family: 'Sora', sans-serif;
+  font-size: 34px;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1;
+}
+.hz-unit { font-size: 15px; color: var(--text-2); }
+input[type="range"] {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--gray-200);
+  outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--blue);
+  cursor: pointer;
+  border: 2px solid white;
+  box-shadow: 0 0 0 1px var(--blue);
+}
+.hz-scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--text-3);
+  margin-top: 5px;
+}
+
+/* Run button */
+.run-btn {
+  width: 100%;
+  padding: 13px;
+  background: var(--blue);
+  color: white;
+  border: none;
+  border-radius: var(--r-sm);
+  font-family: 'Sora', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: background .15s, transform .1s;
+}
+.run-btn:hover:not(:disabled) { background: #1749B1; }
+.run-btn:active:not(:disabled) { transform: scale(0.99); }
+.run-btn:disabled { background: var(--gray-400); cursor: not-allowed; }
+
+/* ── RIGHT PANEL ────────────────────────────── */
+.right { padding: 24px; display: flex; flex-direction: column; gap: 18px; }
+
+/* Empty state */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 480px;
+  text-align: center;
+  gap: 10px;
+}
+.empty-ring {
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  border: 2px dashed var(--gray-200);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 6px;
+}
+.empty-ring svg { opacity: .25; }
+.empty-title { font-family: 'Sora', sans-serif; font-size: 16px; font-weight: 600; color: var(--text-2); }
+.empty-sub { font-size: 13px; color: var(--text-3); max-width: 260px; line-height: 1.55; }
+
+/* Chart card */
+.chart-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 20px 22px 18px;
+  box-shadow: var(--shadow);
+}
+.chart-hdr { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 16px; }
+.chart-title { font-family: 'Sora', sans-serif; font-size: 15px; font-weight: 700; color: var(--text); }
+.chart-sub { font-size: 11px; color: var(--text-3); margin-top: 3px; }
+.chart-legend {
+  display: flex; gap: 14px; font-size: 11px; color: var(--text-3); align-items: center; flex-wrap: wrap;
+}
+.leg { display: flex; align-items: center; gap: 5px; }
+.leg-line { width: 22px; height: 3px; border-radius: 2px; }
+.leg-band { width: 22px; height: 10px; border-radius: 3px; }
+
+/* Scenario cards */
+.sc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.sc-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 16px 18px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+.sc-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+}
+.sc-pess::before { background: var(--red); }
+.sc-base::before { background: var(--blue); }
+.sc-opt::before  { background: var(--green); }
+.sc-tag {
+  font-family: 'Sora', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  margin-bottom: 6px;
+}
+.sc-pess .sc-tag { color: var(--red); }
+.sc-base .sc-tag { color: var(--blue); }
+.sc-opt  .sc-tag { color: var(--green); }
+.sc-val {
+  font-family: 'Sora', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 2px;
+  font-feature-settings: "tnum";
+}
+.sc-note { font-size: 11px; color: var(--text-3); line-height: 1.45; }
+.sc-delta {
+  font-family: 'Sora', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 8px;
+  font-feature-settings: "tnum";
+}
+.sc-pess .sc-delta { color: var(--red); }
+.sc-base .sc-delta { color: var(--blue); }
+.sc-opt  .sc-delta { color: var(--green); }
+
+/* Meta stats */
+.meta-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.meta-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  padding: 12px 14px;
+  box-shadow: var(--shadow);
+}
+.meta-lbl { font-size: 11px; color: var(--text-3); margin-bottom: 5px; }
+.meta-val {
+  font-family: 'Sora', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--navy);
+  font-feature-settings: "tnum";
+}
+.meta-unit { font-size: 11px; color: var(--text-3); font-family: 'DM Sans', sans-serif; font-weight: 400; }
+
+/* Disclaimer */
+.disc {
+  font-size: 10px;
+  color: var(--text-3);
+  line-height: 1.6;
+  padding: 10px 14px;
+  background: var(--gray-100);
+  border-radius: var(--r-sm);
+  border-left: 2px solid var(--gray-200);
+}
+.itip { font-size: 12px; color: var(--gray-400); cursor: help; margin-left: 3px; vertical-align: middle; display: inline; transition: color .15s; }
+.itip:hover { color: var(--blue); }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="hdr">
+  <div class="hdr-left">
+    <div class="hdr-logo">  </div>
+    <div class="hdr-sep"></div>
+    <div class="hdr-title">Scénáře vývoje portfolia - 5 let a více</div>
+  </div>
+  <div class="hdr-chip">Monte Carlo · 5 000 simulací</div>
+</div>
+
+<div class="layout">
+
+  <!-- ═══ LEFT PANEL ═══ -->
+  <div class="left">
+
+    <!-- Profil -->
+    <div>
+      <div class="sec-label">Profil portfolia <i class="ti ti-info-circle itip" data-tip="Přednastavená kombinace fondů podle rizikového profilu. Váhy lze ručně upravit v tabulce níže — součet musí být vždy 100 %."></i></div>
+      <div class="preset-grid">
+        <button class="pbtn" id="pb-conservative" onclick="setPreset('conservative')" data-tip="Konzervativní: převaha dluhopisů a peněžního trhu. Nízká volatilita, omezený potenciál růstu. Vhodné pro horizonty 3–5 let.">
+          <span class="pbtn-name">RŘC 1</span>
+          <span class="pbtn-mu">~4,1 % p.a.</span>
+        </button>
+        <button class="pbtn" id="pb-balanced" onclick="setPreset('balanced')" data-tip="Vyvážený: rovnováha mezi akciemi, dluhopisy a nemovitostmi. Středně vysoké riziko i potenciál. Vhodné pro horizonty 5–10 let.">
+          <span class="pbtn-name">RŘC 2</span>
+          <span class="pbtn-mu">~5,4 % p.a.</span>
+        </button>
+        <button class="pbtn" id="pb-growth" onclick="setPreset('growth')" data-tip="Dynamický: dominuje akciová složka. Vyšší volatilita, vyšší potenciál zhodnocení. Doporučený horizont 7+ let.">
+          <span class="pbtn-name">RŘC 3</span>
+          <span class="pbtn-mu">~6,2 % p.a.</span>
+        </button>
+        <button class="pbtn" id="pb-aggressive" onclick="setPreset('aggressive')" data-tip="Akciový: maximální podíl akcií. Nejvyšší volatilita i potenciál. Klient musí být připraven na poklesy 30–50 %. Horizont 10+ let.">
+          <span class="pbtn-name">RŘC 4</span>
+          <span class="pbtn-mu">~6,8 % p.a.</span>
+        </button>
+      </div>
+    </div>
+
+   <!-- Investice -->
+    <div>
+      <div class="sec-label">Investice</div>
+
+	<div style="font-size:12px; color:#4B5563; margin-bottom:10px;">
+
+
+	</div>
+
+      <div class="param-stack">
+        <div>
+          <div class="param-label">Počáteční vklad <i class="ti ti-info-circle itip" data-tip="Jednorázová investice na začátku horizontu. Příp. pravidelné vklady se přidávají každý měsíc navíc."></i></div>
+          <div class="param-row">
+            <input class="param-inp" id="inp-init" type="number" value="500000" min="0" step="10000">
+            <span class="param-unit">Kč</span>
+          </div>
+        </div>
+        <div>
+          <div class="param-label">Pravidelný měsíční vklad <i class="ti ti-info-circle itip" data-tip="Simuluje investiční plán — stejná částka se připisuje každý měsíc po celý horizont. Zadejte 0 pro jednorázovou investici (lump-sum)."></i></div>
+          <div class="param-row">
+            <input class="param-inp" id="inp-monthly" type="number" value="2000" min="0" step="500">
+            <span class="param-unit">Kč / měs.</span>
+          </div>
+        </div>
+      </div>
+    </div>  
+
+    <!-- Horizont -->
+    <div>
+      <div class="sec-label">Investiční horizont <i class="ti ti-info-circle itip" data-tip="Čím delší horizont, tím více času má portfolio na zotavení z krizí a tím vyšší pravděpodobnost kladného výsledku. Simulace modeluje 5 000 nezávislých tržních cest."></i></div>
+      <div class="hz-display">
+        <span class="hz-num" id="hz-num">7</span>
+        <span class="hz-unit">let</span>
+      </div>
+      <input type="range" id="hz-slider" min="3" max="20" value="7" step="1"
+        oninput="document.getElementById('hz-num').textContent = this.value">
+      <div class="hz-scale"><span>3 roky</span><span>20 let</spvan></div>
+    </div>
+
+    <!-- Tlačítko -->
+    <div>
+      <button class="run-btn" id="run-btn" onclick="handleRun()">
+        Spustit simulaci
+      </button>
+    </div>
+
+<!-- Alokace -->
+    <div>
+      <div class="sec-label" onclick="toggleAlloc()" style="cursor:pointer;">Alokace fondů ▾ <i class="ti ti-info-circle itip" data-tip="Součet vah musí být přesně 100 %. Fondy Reico používají upravenou volatilitu 9 % (unsmoothed) — reportovaná hodnota ~3–4 % podhodnocuje skutečné tržní riziko z důvodu čtvrtletního přeceňování."></i></div>
+      
+<div id="alloc-content" style="display:none;">
+<table class="atbl">
+        <thead>
+          <tr>
+            <th class="atbl-head">Fond</th>
+            <th class="atbl-head" style="text-align:right">%</th>
+          </tr>
+        </thead>
+        <tbody id="alloc-body"></tbody>
+      </table>
+      <div class="sum-row sum-ok" id="sum-row">
+        <span>Celkem</span>
+        <span class="sum-val" id="sum-val">100 % ✓</span>
+      </div>
+    </div>
+</div>
+
+   
+
+  </div><!-- /left -->
+
+  <!-- ═══ RIGHT PANEL ═══ -->
+  <div class="right" id="right-panel">
+
+    <!-- EMPTY STATE -->
+    <div class="empty" id="empty-state">
+      <div class="empty-ring">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#09234A" stroke-width="1.5">
+          <path d="M3 12h18M3 6h18M3 18h12"/>
+          <circle cx="19" cy="18" r="3"/>
+        </svg>
+      </div>
+      <div class="empty-title">Připraveno ke spuštění</div>
+      <div class="empty-sub">Zvolte profil portfolia, upravte alokaci a spusťte simulaci.</div>
+    </div>
+
+    <!-- RESULTS (hidden initially) -->
+    <div id="results" style="display:none; flex-direction:column; gap:18px;">
+
+      <div class="chart-card">
+        <div class="chart-hdr">
+          <div>
+            <div class="chart-title" id="chart-title">Vývoj portfolia</div>
+            <div class="chart-sub" id="chart-sub"></div>
+          </div>
+          <div class="chart-legend">
+            <div class="leg" data-tip="Medián (P50) — polovina z 5 000 simulací skončí výše, polovina níže. Nejpravděpodobnější výsledek pro daný rok.">
+              <div class="leg-line" style="background:#1D5FD8;height:2.5px;"></div>
+              <span>Střední odhad</span>
+            </div>
+            <div class="leg" data-tip="Centrálních 50 % simulací. Polovina všech výsledků padne do tohoto pásma — ukazuje 'normální' rozptyl kolem mediánu.">
+              <div class="leg-band" style="background:rgba(29,95,216,.22);"></div>
+              <span>Pásmo P25–P75</span>
+            </div>
+            <div class="leg" data-tip="80 % simulací padne do tohoto pásma. Pouze 10 % cest skončí níže (P10) a 10 % výše (P90). Pásmo zahrnuje i krizové scénáře.">
+              <div class="leg-band" style="background:rgba(29,95,216,.09);"></div>
+              <span>Pásmo P10–P90</span>
+            </div>
+            <div class="leg" data-tip="Celková vložená částka v daném roce (počáteční vklad + průběžné vklady), bez jakéhokoli zhodnocení. Srovnávací reference.">
+              <div class="leg-line" style="background:#9CA3AF;height:1.5px;border-top: 1.5px dashed #9CA3AF;"></div>
+              <span>Vložená částka</span>
+            </div>
+          </div>
+        </div>
+        <div style="position:relative; height:310px;">
+          <canvas id="chart" role="img" aria-label="Fan chart scénářů vývoje portfolia">Graf scénářů</canvas>
+        </div>
+      </div>
+
+      <div class="sc-grid" id="sc-grid"></div>
+      <div class="meta-grid" id="meta-grid"></div>
+
+      <div class="disc">
+        Simulace vychází z forward-looking kalibrace parametrů fondů a modelu dvou tržních režimů (normální / stresový) s Markovovou přepínací maticí. Hodnoty nejsou zárukou budoucí výkonnosti. Minulé výsledky fondů nezaručují výsledky budoucí. Materiál je určen výhradně jako pracovní podklad bankéře. NENÍ URČENÝ pro investiční konzultaci s klientem.
+      </div>
+
+    </div><!-- /results -->
+
+  </div><!-- /right -->
+</div><!-- /layout -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+
+// ═══════════════════════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════════════════════
+
+const FUNDS = [
+  { id:'SPOI',  name:'Sporoinvest',          cat:'mm',   badge:'Peněžní',     badgeCls:'b-mm'   },
+  { id:'SPOB',  name:'Sporobond',             cat:'bond', badge:'Dluhopisy',   badgeCls:'b-bond' },
+  { id:'KORP',  name:'Korporátní dluh.',      cat:'bond', badge:'Dluhopisy',   badgeCls:'b-bond' },
+  { id:'ESVAL', name:'Erste Stock Value',     cat:'eq',   badge:'Akcie',       badgeCls:'b-eq'   },
+  { id:'SMCAP', name:'Stock Small Caps',      cat:'eq',   badge:'Akcie',       badgeCls:'b-eq'   },
+  { id:'TOP',   name:'Top Stocks',            cat:'eq',   badge:'Akcie',       badgeCls:'b-eq'   },
+  { id:'REICN', name:'Reico Nemovitostní',   cat:'re',   badge:'Nemovitosti', badgeCls:'b-re'   },
+  { id:'REICL', name:'Reico Long Lease',     cat:'re',   badge:'Nemovitosti', badgeCls:'b-re'   },
+];
+
+const MU    = [0.028, 0.038, 0.044, 0.065, 0.075, 0.070, 0.045, 0.048];
+const SIGMA = [0.005, 0.040, 0.060, 0.160, 0.210, 0.170, 0.090, 0.090];
+const MU_STRESS_ADJ = [0.000, +0.030, -0.080, -0.250, -0.350, -0.280, -0.150, -0.120];
+const P_TO_STRESS   = 0.02;
+const P_TO_NORMAL   = 0.25;
+
+const CORR_NORMAL = [
+  [1.00, 0.05, 0.05, 0.02, 0.02, 0.02, 0.03, 0.03],
+  [0.05, 1.00, 0.65, 0.08, 0.05, 0.10, 0.20, 0.18],
+  [0.05, 0.65, 1.00, 0.20, 0.18, 0.22, 0.22, 0.20],
+  [0.02, 0.08, 0.20, 1.00, 0.70, 0.78, 0.28, 0.25],
+  [0.02, 0.05, 0.18, 0.70, 1.00, 0.68, 0.22, 0.20],
+  [0.02, 0.10, 0.22, 0.78, 0.68, 1.00, 0.30, 0.27],
+  [0.03, 0.20, 0.22, 0.28, 0.22, 0.30, 1.00, 0.72],
+  [0.03, 0.18, 0.20, 0.25, 0.20, 0.27, 0.72, 1.00],
+];
+const CORR_STRESS = [
+  [ 1.00,  0.05,  0.02, -0.02, -0.02, -0.02,  0.02,  0.02],
+  [ 0.05,  1.00,  0.45, -0.20, -0.22, -0.18,  0.10,  0.10],
+  [ 0.02,  0.45,  1.00,  0.45,  0.42,  0.48,  0.38,  0.35],
+  [-0.02, -0.20,  0.45,  1.00,  0.88,  0.87,  0.55,  0.52],
+  [-0.02, -0.22,  0.42,  0.88,  1.00,  0.83,  0.50,  0.48],
+  [-0.02, -0.18,  0.48,  0.87,  0.83,  1.00,  0.58,  0.55],
+  [ 0.02,  0.10,  0.38,  0.55,  0.50,  0.58,  1.00,  0.85],
+  [ 0.02,  0.10,  0.35,  0.52,  0.48,  0.55,  0.85,  1.00],
+];
+
+const PRESETS = {
+  conservative: [30, 30, 30,  0,  0,  5,  5,  0],
+  balanced:     [10, 40, 20,  5,  5,  5, 15,  0],
+  growth:       [ 5, 25, 20, 15, 10, 10,  0, 15],
+  aggressive:   [ 0, 10, 10, 25, 25, 15,  0, 15],
+};
+
+
+// Výpočet očekávaného výnosu pro preset (vážený průměr MU)
+function getPresetMu(presetName) {
+  const weights = PRESETS[presetName].map(v => v / 100); // převede % → 0–1
+  return portfolioMu(weights); // využívá existující funkci
+}
+
+// Aktualizace labelů (~X % p.a.) u tlačítek profilů
+function updatePresetLabels() {
+  const mapping = {
+    conservative: 'pb-conservative',
+    balanced: 'pb-balanced',
+    growth: 'pb-growth',
+    aggressive: 'pb-aggressive'
+  };
+
+  Object.entries(mapping).forEach(([presetName, btnId]) => {
+    const mu = getPresetMu(presetName);
+    const muPct = (mu * 100).toFixed(1).replace('.', ',');
+
+    const el = document.querySelector(`#${btnId} .pbtn-mu`);
+    if (el) {
+      el.textContent = `~${muPct} % p.a.`;
+    }
+  });
+}
+
+
+// ═══════════════════════════════════════════════════════════
+// MONTE CARLO ENGINE
+// ═══════════════════════════════════════════════════════════
+
+function cholesky(A) {
+  const n = A.length;
+  const L = Array.from({length: n}, () => new Array(n).fill(0));
+  for (let i = 0; i < n; i++) {
+    for (let j = 0; j <= i; j++) {
+      let s = 0;
+      for (let k = 0; k < j; k++) s += L[i][k] * L[j][k];
+      L[i][j] = i === j
+        ? Math.sqrt(Math.max(0, A[i][i] - s))
+        : (L[j][j] > 1e-10 ? (A[i][j] - s) / L[j][j] : 0);
+    }
+  }
+  return L;
+}
+
+function randn() {
+  let u = 0, v = 0;
+  while (!u) u = Math.random();
+  while (!v) v = Math.random();
+  return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+}
+
+function portfolioReturn(L, mu_m, sigma_m, weights) {
+  const n = L.length;
+  const z = Array.from({length: n}, randn);
+  let rPort = 0;
+  for (let i = 0; i < n; i++) {
+    let eps = 0;
+    for (let j = 0; j <= i; j++) eps += L[i][j] * z[j];
+    rPort += weights[i] * (mu_m[i] + sigma_m[i] * eps);
+  }
+  return rPort;
+}
+
+function pctile(sorted, p) {
+  const idx = p * (sorted.length - 1);
+  const lo = Math.floor(idx), hi = Math.ceil(idx);
+  return sorted[lo] + (sorted[hi] - sorted[lo]) * (idx - lo);
+}
+
+function portfolioMu(w)    { return w.reduce((s, wi, i) => s + wi * MU[i], 0); }
+function portfolioSigma(w) {
+  let v = 0;
+  for (let i = 0; i < w.length; i++)
+    for (let j = 0; j < w.length; j++)
+      v += w[i] * w[j] * SIGMA[i] * SIGMA[j] * CORR_NORMAL[i][j];
+  return Math.sqrt(v);
+}
+
+function runMC(weights, initial, monthly, horizonYears) {
+  const nPaths  = 5000;
+  const n       = weights.length;
+  const mu_N    = MU.map(r => r / 12);
+  const sig_m   = SIGMA.map(s => s / Math.sqrt(12));
+  const mu_S    = mu_N.map((v, i) => v + MU_STRESS_ADJ[i] / 12);
+  const L_N     = cholesky(CORR_NORMAL);
+  const L_S     = cholesky(CORR_STRESS);
+
+  const yMat = Array.from({length: horizonYears + 1}, () => []);
+  let lossN = 0, stressM = 0;
+
+  for (let p = 0; p < nPaths; p++) {
+    let val = initial, stress = false;
+    yMat[0].push(val);
+    for (let y = 1; y <= horizonYears; y++) {
+      for (let m = 0; m < 12; m++) {
+        const r = Math.random();
+        if (!stress) { if (r < P_TO_STRESS) stress = true; }
+        else         { stressM++; if (r < P_TO_NORMAL) stress = false; }
+        const rP = portfolioReturn(stress ? L_S : L_N, stress ? mu_S : mu_N, sig_m, weights);
+        val = Math.max(0, val * (1 + rP) + monthly);
+      }
+      yMat[y].push(val);
+    }
+    if (val < initial) lossN++;
+  }
+
+  const levels = [.05, .10, .25, .50, .75, .90, .95];
+  const keys   = ['p5','p10','p25','p50','p75','p90','p95'];
+  const paths  = {};
+  keys.forEach(k => paths[k] = []);
+  for (let y = 0; y <= horizonYears; y++) {
+    const s = yMat[y].slice().sort((a,b) => a-b);
+    keys.forEach((k, ki) => paths[k].push(pctile(s, levels[ki])));
+  }
+  const fs = yMat[horizonYears].slice().sort((a,b) => a-b);
+  const stats = {};
+  keys.forEach((k, ki) => stats[k] = Math.round(pctile(fs, levels[ki])));
+  stats.mean   = Math.round(fs.reduce((s,v) => s+v, 0) / nPaths);
+  stats.pLoss  = lossN / nPaths;
+  stats.crises = stressM / nPaths / 4;
+
+  return { paths, stats };
+}
+
+// ═══════════════════════════════════════════════════════════
+// UI — ALLOCATION TABLE
+// ═══════════════════════════════════════════════════════════
+
+function buildTable() {
+  const body = document.getElementById('alloc-body');
+  body.innerHTML = '';
+  FUNDS.forEach((f, i) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>
+        <div class="f-name">${f.name}</div>
+        <span class="f-badge ${f.badgeCls}">${f.badge}</span>
+      </td>
+      <td>
+        <div class="pct-wrap">
+          <input class="pct-inp" id="a${i}" type="number"
+            value="0" min="0" max="100" step="1" oninput="updateSum()">
+          <span class="pct-sign">%</span>
+        </div>
+      </td>
+    `;
+    body.appendChild(tr);
+  });
+}
+
+
+function toggleAlloc() {
+  const el = document.getElementById('alloc-content');
+  const lbl = document.getElementById('alloc-label');
+  if (!el) return;
+
+  const isOpen = el.style.display === 'block';
+
+  el.style.display = isOpen ? 'none' : 'block';
+  if (lbl) {
+    lbl.textContent = isOpen
+      ? 'Alokace fondů ▾'
+      : 'Alokace fondů ▴';
+  }
+}
+
+
+function setPreset(name) {
+  document.querySelectorAll('.pbtn').forEach(b => b.classList.remove('active'));
+  document.getElementById('pb-' + name).classList.add('active');
+  PRESETS[name].forEach((v, i) => { document.getElementById('a' + i).value = v; });
+  updateSum();
+}
+
+function updateSum() {
+  let total = FUNDS.reduce((s, _, i) => s + (parseFloat(document.getElementById('a'+i).value)||0), 0);
+  total = Math.round(total * 10) / 10;
+  const ok = Math.abs(total - 100) < 0.05;
+  const row = document.getElementById('sum-row');
+  row.className = 'sum-row ' + (ok ? 'sum-ok' : 'sum-err');
+  document.getElementById('sum-val').textContent = ok ? `${total} % ✓` : `${total} % — musí být 100 %`;
+}
+
+function getWeights() {
+  const w = FUNDS.map((_, i) => (parseFloat(document.getElementById('a'+i).value)||0) / 100);
+  return Math.abs(w.reduce((s,v)=>s+v,0) - 1) < 0.005 ? w : null;
+}
+
+// ═══════════════════════════════════════════════════════════
+// RUN & RENDER
+// ═══════════════════════════════════════════════════════════
+
+let chartInst = null;
+
+function handleRun() {
+  const weights = getWeights();
+  if (!weights) { alert('Součet alokací musí být 100 %.'); return; }
+  const initial = parseFloat(document.getElementById('inp-init').value) || 0;
+  const monthly = parseFloat(document.getElementById('inp-monthly').value) || 0;
+  const horizon = parseInt(document.getElementById('hz-slider').value);
+  if (initial <= 0) { alert('Zadejte počáteční vklad.'); return; }
+
+  const btn = document.getElementById('run-btn');
+  btn.disabled = true;
+  btn.textContent = 'Probíhá simulace…';
+
+  // Nejdřív zobrazit results div, aby canvas měl rozměry před Chart.js renderem
+  document.getElementById('empty-state').style.display = 'none';
+  const res = document.getElementById('results');
+  res.style.cssText = 'display:flex;flex-direction:column;gap:18px;';
+  void res.offsetHeight; // vynutit reflow → canvas získá rozměry
+
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    const result = runMC(weights, initial, monthly, horizon);
+    renderChart(result, initial, monthly, horizon, weights);
+    renderScenarios(result, initial, monthly, horizon);
+    renderMeta(result, weights);
+    btn.disabled = false;
+    btn.textContent = 'Aktualizovat simulaci';
+  }));
+}
+
+function formatK(v) {
+  return new Intl.NumberFormat('cs-CZ', {style:'currency', currency:'CZK', maximumFractionDigits:0}).format(v);
+}
+function formatShort(v) {
+  if (Math.abs(v) >= 1e6) return (v/1e6).toFixed(1).replace('.',',') + ' M Kč';
+  if (Math.abs(v) >= 1e3) return (v/1e3).toFixed(0) + ' tis. Kč';
+  return v.toFixed(0) + ' Kč';
+}
+
+function renderChart(result, initial, monthly, horizon, weights) {
+  const mu  = (portfolioMu(weights) * 100).toFixed(1).replace('.',',');
+  const sig = (portfolioSigma(weights) * 100).toFixed(1).replace('.',',');
+
+  document.getElementById('chart-title').textContent = `Vývoj portfolia — ${horizon} let`;
+  document.getElementById('chart-sub').textContent =
+    `${formatK(initial)}${monthly > 0 ? ' + ' + formatK(monthly) + ' / měs.' : ''} · ` +
+    `Očekávaný výnos ${mu} % p.a. · Portfoliová volatilita ${sig} % p.a.`;
+
+  const labels = Array.from({length: horizon+1}, (_, i) => i === 0 ? 'Dnes' : `${i}. rok`);
+  const p = result.paths;
+  const contrib = Array.from({length: horizon+1}, (_, i) => initial + monthly * 12 * i);
+
+  if (chartInst) { chartInst.destroy(); chartInst = null; }
+
+  chartInst = new Chart(document.getElementById('chart').getContext('2d'), {
+    type: 'line',
+    data: {
+      labels,
+ datasets: [
+  // ─────────────────────────────────────────
+  // 1) OUTER BAND P10–P90 (šedé pásmo)
+  // ─────────────────────────────────────────
+  // index 0 = P90 (horní hranice)
+  {
+    data: p.p90,
+    label: 'P90 (horní hranice)',
+    borderColor: 'transparent',
+    borderWidth: 0,
+    pointRadius: 0,
+    tension: .35
+  },
+  // index 1 = P10 (dolní hranice) vyplní prostor k indexu 0
+  {
+    data: p.p10,
+    label: 'P10 (dolní hranice)',
+    fill: { target: 0, above: 'rgba(148,163,184,0.14)' }, // šedá plocha
+    borderColor: 'transparent',
+    borderWidth: 0,
+    pointRadius: 0,
+    tension: .35
+  },
+
+  // ─────────────────────────────────────────
+  // 2) INNER BAND P25–P75 (tmavší šedé pásmo)
+  // ─────────────────────────────────────────
+  // index 2 = P75 (horní hranice)
+  {
+    data: p.p75,
+    label: 'P75 (horní hranice)',
+    borderColor: 'transparent',
+    borderWidth: 0,
+    pointRadius: 0,
+    tension: .35
+  },
+  // index 3 = P25 (dolní hranice) vyplní prostor k indexu 2
+  {
+    data: p.p25,
+    label: 'P25 (dolní hranice)',
+    fill: { target: 2, above: 'rgba(148,163,184,0.26)' }, // tmavší šedá plocha
+    borderColor: 'transparent',
+    borderWidth: 0,
+    pointRadius: 0,
+    tension: .35
+  },
+
+  // ─────────────────────────────────────────
+  // 3) P50 (hlavní křivka)
+  // ─────────────────────────────────────────
+  // index 4
+  {
+    data: p.p50,
+    label: 'Střední odhad',
+    fill: false,
+    borderColor: '#1D5FD8',
+    borderWidth: 3,
+    pointRadius: 0,
+    pointHoverRadius: 5,
+    pointHoverBackgroundColor: '#1D5FD8',
+    tension: .35
+  },
+
+  // ─────────────────────────────────────────
+  // 4) VLOŽENO (referenční čára)
+  // ─────────────────────────────────────────
+  // index 5
+  {
+    data: contrib,
+    label: 'Vložená částka',
+    fill: false,
+    borderColor: 'rgba(100,116,139,0.85)',
+    borderWidth: 1.5,
+    borderDash: [6, 4],
+    pointRadius: 0,
+    tension: 0
+  },
+
+  // ─────────────────────────────────────────
+  // 5) Volitelné jemné linky P75 a P90 (UX: jen když chceš)
+  // ─────────────────────────────────────────
+  // index 6
+  {
+    data: p.p75,
+    label: 'P75',
+    fill: false,
+    borderColor: 'rgba(29,95,216,0.35)',   // jemná modrá (není to druhá "hlavní" čára)
+    borderWidth: 1.25,
+    borderDash: [4, 4],
+    pointRadius: 0,
+    tension: .35
+  },
+  // index 7
+  {
+    data: p.p90,
+    label: 'P90',
+    fill: false,
+    borderColor: 'rgba(29,95,216,0.25)',
+    borderWidth: 1,
+    borderDash: [2, 5],
+    pointRadius: 0,
+    tension: .35
+  }
+]
+
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode:'index', intersect:false },
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          backgroundColor: '#09234A',
+          padding: 12,
+          cornerRadius: 8,
+          titleFont: { family:'Sora', size:12 },
+          bodyFont: { size:12 },
+          filter: item => [4,5,1,0].includes(item.datasetIndex),
+          callbacks: {
+            title: ctx => ctx[0].label,
+            label: ctx => {
+              const names = {4:'Nejpravděpodobnější vývoj', 5:'Celkem investováno', 1:'Slabší vývoj trhu', 0:'Příznivý vývoj trhu'};
+              return `  ${names[ctx.datasetIndex]}: ${formatK(Math.round(ctx.parsed.y))}`;
+            }
+          }
+        }
+      },
+      scales: {
+        x: {
+          grid: { color:'rgba(0,0,0,0.04)', drawBorder:false },
+          ticks: { font:{size:11}, color:'#9CA3AF' },
+          border: { display:false },
+        },
+        y: {
+          grid: { color:'rgba(0,0,0,0.04)', drawBorder:false },
+          ticks: {
+            font:{size:11}, color:'#9CA3AF',
+            callback: v => formatShort(v),
+          },
+          border: { display:false },
+        }
+      }
+    }
+  });
+}
+
+function renderScenarios(result, initial, monthly, horizon) {
+  const totalIn = initial + monthly * 12 * horizon;
+  const s = result.stats;
+  const scenarios = [
+    { cls:'sc-pess', tag:'Nepříznivý scénář', val:s.p10, note:'9 z 10 simulací skončí výše',
+      tip:'10. percentil (P10): jen 10 % simulací skončí s nižší hodnotou. Odpovídá scénáři s nadprůměrně nepříznivými tržními podmínkami — typicky dvě nebo více krizových epizod za sebou.' },
+    { cls:'sc-base', tag:'Očekávaný vývoj',   val:s.p50, note:'Polovina simulací skončí výše, polovina níže',
+      tip:'Medián (P50): nejpravděpodobnější výsledek. Polovina z 5 000 simulací skončí výše, polovina níže. Vychází z modelu dvou tržních režimů s historicky kalibrovanými parametry fondů.' },
+    { cls:'sc-opt',  tag:'Příznivý scénář',   val:s.p90, note:'1 z 10 simulací skončí výše',
+      tip:'90. percentil (P90): jen 10 % simulací skončí s vyšší hodnotou. Odpovídá scénáři, kdy tržní podmínky jsou po celý horizont nadprůměrně příznivé a krizové epizody jsou krátké.' },
+  ];
+  document.getElementById('sc-grid').innerHTML = scenarios.map(sc => {
+    const gain = sc.val - totalIn;
+    const gpct = ((sc.val / totalIn - 1) * 100).toFixed(1).replace('.',',');
+    const sign = gain >= 0 ? '+' : '';
+    return `
+      <div class="sc-card ${sc.cls}">
+        <div class="sc-tag" data-tip="${sc.tip}">${sc.tag} <i class="ti ti-info-circle itip"></i></div>
+        <div class="sc-val">${formatK(sc.val)}</div>
+        <div class="sc-note">${sc.note}</div>
+        <div class="sc-delta">${sign}${formatK(Math.round(gain))} (${sign}${gpct} % celkem)</div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderMeta(result, weights) {
+  const mu    = (portfolioMu(weights) * 100).toFixed(1).replace('.',',');
+  const sig   = (portfolioSigma(weights) * 100).toFixed(1).replace('.',',');
+  const pLoss = (result.stats.pLoss * 100).toFixed(0);
+  const crises = result.stats.crises.toFixed(1).replace('.',',');
+  const items = [
+    { lbl:'Očekávaný výnos', val:mu, unit:'% p.a.',
+      tip:'Vážený průměr očekávaných výnosů fondů v normálním tržním prostředí. Nezohledňuje poplatky ani daně. V krizovém režimu jsou výnosy dočasně výrazně nižší.' },
+    { lbl:'Portfoliová volatilita', val:sig, unit:'% p.a.',
+      tip:'Směrodatná odchylka ročních výnosů portfolia (σ). Čím vyšší, tím větší jsou možné výkyvy hodnoty — oběma směry. Vypočtena z korelační matice normálního režimu.' },
+    { lbl:'Pravděp. nominální ztráty', val:pLoss, unit:'%',
+      tip:'Podíl simulací, kde hodnota portfolia na konci horizontu je nižší než počáteční vklad. Nominální hodnota — nezohledňuje inflaci. Při delším horizontu toto číslo klesá.' },
+    { lbl:'Průměrný počet krizí', val:crises, unit:'za horizont',
+      tip:'Odhad, kolikrát během investice projde trh obdobím výrazného poklesu („krize“). Každá krize obvykle trvá několik měsíců a může dočasně snížit hodnotu portfolia o desítky procent. Dlouhodobý investor s těmito výkyvy počítá.' },
+  ];
+  document.getElementById('meta-grid').innerHTML = items.map(it => `
+    <div class="meta-card">
+      <div class="meta-lbl" data-tip="${it.tip}">${it.lbl} <i class="ti ti-info-circle itip"></i></div>
+      <div class="meta-val">${it.val}<span class="meta-unit"> ${it.unit}</span></div>
+    </div>
+  `).join('');
+}
+
+
+
+
+
+// ═══════════════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════════════
+buildTable();
+setPreset('balanced');
+updatePresetLabels();
+
+// ── TOOLTIP ENGINE ────────────────────────────────────────
+(function() {
+  const pop = document.createElement('div');
+  Object.assign(pop.style, {
+    position:'fixed', zIndex:'9999',
+    background:'#09234A', color:'#fff',
+    padding:'9px 13px', borderRadius:'8px',
+    fontSize:'12px', lineHeight:'1.55',
+    maxWidth:'250px', width:'max-content',
+    pointerEvents:'none', opacity:'0',
+    transition:'opacity .15s',
+    fontFamily:"'DM Sans',sans-serif",
+    boxShadow:'0 6px 20px rgba(0,0,0,.22)',
+  });
+  document.body.appendChild(pop);
+
+  let active = null;
+  document.addEventListener('mouseover', e => {
+    const el = e.target.closest('[data-tip]');
+    if (!el || el === active) return;
+    active = el;
+    pop.textContent = el.dataset.tip;
+    pop.style.opacity = '1';
+    position(el);
+  });
+  document.addEventListener('mousemove', e => {
+    if (!active) return;
+    position(active);
+  });
+  document.addEventListener('mouseout', e => {
+    if (!e.relatedTarget?.closest('[data-tip]')) {
+      pop.style.opacity = '0';
+      active = null;
+    }
+  });
+
+  function position(el) {
+    const r = el.getBoundingClientRect();
+    const pw = 256, ph = 80;
+    let x = r.right + 10;
+    let y = r.top + r.height / 2 - ph / 2;
+    if (x + pw > window.innerWidth - 8)  x = r.left - pw - 10;
+    if (y < 8) y = 8;
+    if (y + ph > window.innerHeight - 8) y = window.innerHeight - ph - 8;
+    pop.style.left = Math.max(8, x) + 'px';
+    pop.style.top  = y + 'px';
+  }
+})();
+
+</script>
+</body>
+</html>
